@@ -1,4 +1,15 @@
+import { useEffect, useState } from "react";
+
 function AuditLogs() {
+  const [logs, setLogs] = useState([]);
+
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/audit-logs/")
+      .then((response) => response.json())
+      .then((data) => setLogs(data))
+      .catch((error) => console.error(error));
+  }, []);
+
   return (
     <div style={{ padding: "20px" }}>
       <h1>📜 Audit Logs</h1>
@@ -12,30 +23,30 @@ function AuditLogs() {
       >
         <thead>
           <tr style={{ background: "#1976d2", color: "white" }}>
-            <th style={{ padding: "10px" }}>Time</th>
-            <th>User</th>
+            <th style={{ padding: "10px" }}>ID</th>
             <th>Action</th>
+            <th>User</th>
+            <th>Details</th>
           </tr>
         </thead>
 
         <tbody>
-          <tr>
-            <td style={{ padding: "10px" }}>10:30 AM</td>
-            <td>Admin</td>
-            <td>Created new_dashboard flag</td>
-          </tr>
-
-          <tr>
-            <td style={{ padding: "10px" }}>11:15 AM</td>
-            <td>Rahul</td>
-            <td>Updated payment_feature</td>
-          </tr>
-
-          <tr>
-            <td style={{ padding: "10px" }}>12:45 PM</td>
-            <td>System</td>
-            <td>Evaluation performed</td>
-          </tr>
+          {logs.map((log) => (
+            <tr key={log.id}>
+              <td style={{ padding: "10px", border: "1px solid #ddd" }}>
+                {log.id}
+              </td>
+              <td style={{ padding: "10px", border: "1px solid #ddd" }}>
+                {log.action}
+              </td>
+              <td style={{ padding: "10px", border: "1px solid #ddd" }}>
+                {log.user}
+              </td>
+              <td style={{ padding: "10px", border: "1px solid #ddd" }}>
+                {log.details}
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

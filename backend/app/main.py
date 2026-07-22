@@ -5,11 +5,14 @@ from app.routers.flags import router as flags_router
 from app.routers.evaluate import router as evaluate_router
 from app.routers.environment import router as environment_router
 from app.routers.feature_assignment import router as feature_assignment_router
+from app.routers.environment_override import router as environment_override_router
+from app.routers.audit_log import router as audit_log_router
 
 from app.core.database import engine, Base
 
 from app.models.environment import Environment
 from app.models.feature_assignment import FeatureAssignment
+from app.models.environment_override import EnvironmentOverride
 from app.models.flag import Flag
 from app.models.flag_version import FlagVersion
 from app.models.targeting_rule import TargetingRule
@@ -38,6 +41,8 @@ app.include_router(flags_router)
 app.include_router(evaluate_router)
 app.include_router(environment_router)
 app.include_router(feature_assignment_router)
+app.include_router(environment_override_router)
+app.include_router(audit_log_router)
 
 
 @app.get("/")

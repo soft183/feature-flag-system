@@ -10,6 +10,7 @@ import FlagDetail from "./pages/FlagDetail";
 import EditFlag from "./pages/EditFlag";
 import EnvironmentPage from "./pages/EnvironmentPage";
 import FeatureAssignmentPage from "./pages/FeatureAssignmentPage";
+import EvaluationPage from "./pages/EvaluationPage";
 
 function App() {
   return (
@@ -38,6 +39,10 @@ function App() {
       <Route
          path="/feature-assignments"
          element={<FeatureAssignmentPage />}
+      />
+      <Route
+        path="/evaluation"
+        element={<EvaluationPage />}
       />
 
       <Route

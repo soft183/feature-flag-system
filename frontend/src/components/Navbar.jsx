@@ -66,6 +66,12 @@ function Navbar() {
         >
           Feature Assignments
         </Link>
+        <Link
+        to="/evaluation"
+        style={linkStyle("/evaluation")}
+      >
+        Evaluation
+      </Link>
 
         <Link
           to="/auditlogs"
