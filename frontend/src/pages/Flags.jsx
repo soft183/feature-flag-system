@@ -6,13 +6,30 @@ import CreateFlagForm from "../components/CreateFlagForm";
 function Flags() {
   const [flags, setFlags] = useState([]);
   const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [cacheStatus, setCacheStatus] = useState("Live");
 
   const loadFlags = () => {
-    fetch("http://127.0.0.1:8000/flags/")
-      .then((response) => response.json())
-      .then((data) => setFlags(data))
-      .catch((error) => console.error(error));
-  };
+  setLoading(true);
+
+  fetch("http://127.0.0.1:8000/flags/")
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.cached) {
+        setCacheStatus("Cached");
+        setFlags(data.flags);
+      } else {
+        setCacheStatus("Live");
+        setFlags(data);
+      }
+
+      setLoading(false);
+    })
+    .catch((error) => {
+      console.error(error);
+      setLoading(false);
+    });
+};
 
   useEffect(() => {
     loadFlags();
@@ -86,6 +103,24 @@ function Flags() {
             >
               Available Flags
             </h2>
+            <div
+  style={{
+    marginTop: "8px",
+  }}
+>
+  <span
+    style={{
+      background: cacheStatus === "Cached" ? "#dcfce7" : "#dbeafe",
+      color: cacheStatus === "Cached" ? "#15803d" : "#1d4ed8",
+      padding: "6px 12px",
+      borderRadius: "20px",
+      fontSize: "13px",
+      fontWeight: "600",
+    }}
+  >
+    {cacheStatus === "Cached" ? "⚡ Cached" : "🌐 Live"}
+  </span>
+</div>
 
             <input
               type="text"
@@ -125,7 +160,22 @@ function Flags() {
             </thead>
 
             <tbody>
-              {flags
+            {loading ? (
+              <tr>
+                <td
+                  colSpan="5"
+                  style={{
+                    textAlign: "center",
+                    padding: "30px",
+                    fontSize: "18px",
+                    fontWeight: "bold",
+                  }}
+                >
+                  ⏳ Loading Feature Flags...
+                </td>
+              </tr>
+            ) : (
+              flags
                 .filter(
                   (flag) =>
                     flag.flag_key
@@ -262,7 +312,8 @@ function Flags() {
    
 </td>
                   </tr>
-                ))}
+                ))
+                )}
             </tbody>
           </table>
         </div>

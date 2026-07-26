@@ -100,24 +100,19 @@ const handleDelete = (id) => {
 };
     return (
 
-        <div style={{ padding: "20px" }}>
+        <div className="container mt-4">
             <h2>Feature Assignment Management</h2>
 
-            <div
-                style={{
-                    marginBottom: "20px",
-                    marginTop: "20px",
-                    padding: "15px",
-                    border: "1px solid #ccc",
-                }}
-            >
+            <div className="card shadow-sm mb-4">
+                <div className="card-body">
+            
 
                 <h3>Add Feature Assignment</h3>
 
                 <label>Feature Flag</label>
                 <br />
-
                 <select
+                    className="form-select"
                     value={flagId}
                     onChange={(e) => setFlagId(e.target.value)}
                 >
@@ -137,6 +132,7 @@ const handleDelete = (id) => {
                 <br />
 
                 <select
+                    className="form-select"
                     value={environmentId}
                     onChange={(e) => setEnvironmentId(e.target.value)}
                 >
@@ -162,18 +158,25 @@ const handleDelete = (id) => {
 
                 <br /><br />
 
-                <button onClick={handleSubmit}>
+                <button
+                    className="btn btn-primary"
+                    onClick={handleSubmit}
+                >
                     {editingId ? "Update Assignment" : "Add Assignment"}
                 </button>
 
             </div>
+            </div>
 
-            <table border="1" cellPadding="10">
+            <div className="table-responsive">
+                <table className="table table-bordered table-striped table-hover align-middle">
+                  
+
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Flag ID</th>
-                        <th>Environment ID</th>
+                        <th>Feature Flag</th>
+                        <th>Environment</th>
                         <th>Enabled</th>
                         <th>Actions</th>
                     </tr>
@@ -183,11 +186,20 @@ const handleDelete = (id) => {
                     {assignments.map((assignment) => (
                         <tr key={assignment.id}>
                             <td>{assignment.id}</td>
-                            <td>{assignment.flag_id}</td>
-                            <td>{assignment.environment_id}</td>
+                            <td>
+                                {flags.find((flag) => flag.id === assignment.flag_id)?.name}
+                            </td>
+
+                            <td>
+                                {environments.find(
+                                    (environment) => environment.id === assignment.environment_id
+                                )?.name}
+                            </td>
                             <td>{assignment.enabled ? "Yes" : "No"}</td>
                             <td>
                                 <button
+                                    
+                                    className="btn btn-warning btn-sm me-2"
                                     onClick={() => {
                                         setEditingId(assignment.id);
                                         setFlagId(assignment.flag_id);
@@ -199,6 +211,7 @@ const handleDelete = (id) => {
                                 </button>
                                 {" "}
                                 <button
+                                    className="btn btn-danger btn-sm"
                                     onClick={() => handleDelete(assignment.id)}
                                 >
                                     Delete
@@ -210,6 +223,7 @@ const handleDelete = (id) => {
                 </tbody>
             </table>
 
+        </div>
         </div>
     );
 }

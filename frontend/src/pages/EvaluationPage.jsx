@@ -29,21 +29,14 @@ function EvaluationPage() {
   };
 
   return (
-    <div style={{ padding: "40px" }}>
+      <div className="container mt-4">
       <h1>Evaluation Test Panel</h1>
 
-      <div
-        style={{
-          background: "#ffffff",
-          padding: "25px",
-          borderRadius: "10px",
-          width: "500px",
-          boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-        }}
-      >
+        <div className="card shadow-sm p-4" style={{ maxWidth: "600px" }}> 
         <label>Flag Key</label>
 
         <input
+          className="form-control"
           type="text"
           value={flagKey}
           onChange={(e) => setFlagKey(e.target.value)}
@@ -59,6 +52,7 @@ function EvaluationPage() {
         <label>Environment</label>
 
         <select
+          className="form-select"
           value={environment}
           onChange={(e) => setEnvironment(e.target.value)}
           style={{
@@ -77,6 +71,7 @@ function EvaluationPage() {
         <label>User ID</label>
 
         <input
+          className="form-control"
           type="text"
           value={userId}
           onChange={(e) => setUserId(e.target.value)}
@@ -92,7 +87,9 @@ function EvaluationPage() {
         <label>Groups</label>
 
         <input
+          className="form-control"
           type="text"
+
           value={groups}
           onChange={(e) => setGroups(e.target.value)}
           placeholder="premium"
@@ -105,15 +102,10 @@ function EvaluationPage() {
         />
 
         <button
+          className="btn btn-primary"
           onClick={evaluateFlag}
-          style={{
-            background: "#2563eb",
-            color: "white",
-            border: "none",
-            padding: "12px 20px",
-            borderRadius: "8px",
-            cursor: "pointer",
-          }}
+          
+          
         >
           Evaluate
         </button>

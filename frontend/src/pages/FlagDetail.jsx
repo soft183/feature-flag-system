@@ -319,19 +319,8 @@ function FlagDetail() {
     max="100"
     value={rolloutPercentage}
     onChange={(e) => {
-  const value = Number(e.target.value);
-  setRolloutPercentage(value);
-
-  fetch(`http://127.0.0.1:8000/flags/${flag.flag_key}`, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      rollout_percentage: value,
-    }),
-  }).catch(console.error);
-}}
+      setRolloutPercentage(Number(e.target.value));
+    }}
     style={{
       width: "100%",
       cursor: "pointer",
@@ -348,6 +337,35 @@ function FlagDetail() {
   >
     Enabled for {rolloutPercentage}% of users
   </p>
+  <button
+    onClick={() => {
+      fetch(`http://127.0.0.1:8000/flags/${flag.flag_key}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          rollout_percentage: rolloutPercentage,
+        }),
+      })
+         .then(() => {
+           alert("Rollout Percentage Updated Successfully");
+         })
+          .catch(console.error);
+    }}
+  style={{
+    marginTop: "15px",
+    background: "#2563eb",
+    color: "white",
+    border: "none",
+    padding: "10px 20px",
+    borderRadius: "8px",
+    cursor: "pointer",
+    fontWeight: "600",
+  }}
+>
+  💾 Save Rollout
+</button>
 </div>
 
 

@@ -7,6 +7,8 @@ from app.models.targeting_rule import TargetingRule
 
 from app.schemas.flag import FlagCreate, FlagUpdate
 from app.schemas.targeting_rule import TargetingRuleCreate
+from app.core.redis import redis_client
+import json
 
 router = APIRouter(
     prefix="/flags",
@@ -23,12 +25,12 @@ def get_db():
         db.close()
 
 
-# GET ALL FLAGS
 @router.get("/")
 def get_flags(db: Session = Depends(get_db)):
-    return db.query(Flag).all()
 
+    flags = db.query(Flag).all()
 
+    return flags
 # GET SINGLE FLAG
 @router.get("/{key}")
 def get_flag(key: str, db: Session = Depends(get_db)):
@@ -59,6 +61,7 @@ def create_flag(flag: FlagCreate, db: Session = Depends(get_db)):
             status_code=400,
             detail="Flag already exists"
         )
+    #redis_client.delete("all_flags")
 
     new_flag = Flag(
         flag_key=flag.flag_key,
@@ -67,6 +70,7 @@ def create_flag(flag: FlagCreate, db: Session = Depends(get_db)):
         default_value=flag.default_value,
         is_enabled=flag.is_enabled,
         description=flag.description,
+        environment_id=flag.environment_id,
         owner_team=flag.owner_team,
         rollout_percentage=flag.rollout_percentage
     )
@@ -74,6 +78,7 @@ def create_flag(flag: FlagCreate, db: Session = Depends(get_db)):
     db.add(new_flag)
     db.commit()
     db.refresh(new_flag)
+    #redis_client.delete("all_flags")
 
     return new_flag
 
@@ -103,6 +108,7 @@ def update_flag(
 
     db.commit()
     db.refresh(flag)
+    #redis_client.delete("all_flags")
 
     return flag
 
@@ -126,6 +132,7 @@ def delete_flag(
 
     db.delete(flag)
     db.commit()
+    #redis_client.delete("all_flags")
 
     return {
         "message": "Feature Flag deleted successfully"

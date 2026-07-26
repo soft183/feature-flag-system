@@ -3,17 +3,34 @@ import Sidebar from "../components/Sidebar";
 
 function Dashboard() {
   const [flags, setFlags] = useState([]);
+  const [cacheStatus, setCacheStatus] = useState("Live");
+  const [environments, setEnvironments] = useState([]);
 
   useEffect(() => {
     fetch("http://127.0.0.1:8000/flags/")
       .then((response) => response.json())
-      .then((data) => setFlags(data))
+      .then((data) => {
+        if (data.cached) {
+          setCacheStatus("Cached");
+          setFlags(data.flags);
+       } else {
+         setCacheStatus("Live");
+         setFlags(data);
+       }
+      })
+       .catch((error) => console.error(error));
+
+    fetch("http://127.0.0.1:8000/environments/")
+      .then((response) => response.json())
+      .then((data) => setEnvironments(data))
       .catch((error) => console.error(error));
+
   }, []);
 
   const totalFlags = flags.length;
   const enabledFlags = flags.filter((flag) => flag.is_enabled).length;
   const disabledFlags = flags.filter((flag) => !flag.is_enabled).length;
+  const totalEnvironments = environments.length;
 
   const cardStyle = {
      background: "white",
@@ -107,7 +124,20 @@ function Dashboard() {
 
           <div style={cardStyle}>
             <h3 style={{ color: "#64748b" }}>
-              🌍 Environments
+              ⚡ Cache Status
+            </h3>
+            <h1
+              style={{
+                color: cacheStatus === "Cached" ? "#16a34a" : "#2563eb",
+                marginTop: "15px",
+              }}
+            >
+              {cacheStatus}
+            </h1>
+          </div>
+          <div style={cardStyle}>
+            <h3 style={{ color: "#64748b" }}>
+              🌍 Total Environments
             </h3>
 
             <h1
@@ -116,10 +146,10 @@ function Dashboard() {
                 marginTop: "15px",
               }}
             >
-              4
-            </h1>
+              {totalEnvironments}
+             </h1>
           </div>
-        </div>
+          </div>
 
         <div
           style={{

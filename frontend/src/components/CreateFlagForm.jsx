@@ -5,7 +5,8 @@ function CreateFlagForm({ onFlagCreated }) {
     flag_key: "",
     name: "",
     flag_type: "boolean",
-    default_value: "false",
+    environment_id: 2,
+    default_value: "true",
     description: "",
     owner_team: "",
     is_enabled: false,
@@ -21,6 +22,14 @@ function CreateFlagForm({ onFlagCreated }) {
   };
 
   const handleSubmit = async () => {
+    if (
+      !formData.flag_key.trim() ||
+      !formData.name.trim() ||
+      !formData.owner_team.trim()
+    ){
+      alert("Flag Key, Flag Name and Owner Team are required.");
+    return;
+    }
     try {
       const response = await fetch("http://127.0.0.1:8000/flags/", {
         method: "POST",
@@ -41,13 +50,18 @@ function CreateFlagForm({ onFlagCreated }) {
           flag_key: "",
           name: "",
           flag_type: "boolean",
+          environment_id: 2,
           default_value: "false",
           description: "",
           owner_team: "",
           is_enabled: false,
         });
       } else {
-        alert(data.detail);
+        if (Array.isArray(data.detail)) {
+  alert(data.detail.map((err) => err.msg).join("\n"));
+} else {
+  alert(data.detail);
+}
       }
     } catch (err) {
       alert("Backend Connection Failed");
@@ -105,6 +119,19 @@ function CreateFlagForm({ onFlagCreated }) {
             placeholder="Login Version 3"
           />
         </div>
+        <div>
+          <label style={{ fontWeight: "600" }}>Flag Type</label>
+          <select
+            style={inputStyle}
+            name="flag_type"
+            value={formData.flag_type}
+            onChange={handleChange}
+          >
+            <option value="boolean">Boolean</option>
+            <option value="string">String</option>
+            <option value="number">Number</option>
+          </select>
+        </div>
 
         <div>
           <label style={{ fontWeight: "600" }}>Owner Team</label>
@@ -116,6 +143,20 @@ function CreateFlagForm({ onFlagCreated }) {
             onChange={handleChange}
             placeholder="Frontend Team"
           />
+        </div>
+        <div>
+          <label style={{ fontWeight: "600" }}>Environment</label>
+          
+          <select
+            style={inputStyle}
+            name="environment_id"
+            value={formData.environment_id}
+            onChange={handleChange}
+          >
+             
+             <option value={2}>Staging</option>
+             <option value={4}>Testing</option>
+          </select>
         </div>
 
         <div>
