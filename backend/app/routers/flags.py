@@ -9,6 +9,8 @@ from app.schemas.flag import FlagCreate, FlagUpdate
 from app.schemas.targeting_rule import TargetingRuleCreate
 from app.core.redis import redis_client
 import json
+from app.models.audit_log import AuditLog
+
 
 router = APIRouter(
     prefix="/flags",
@@ -49,7 +51,8 @@ def get_flag(key: str, db: Session = Depends(get_db)):
 
 
 # CREATE FLAG
-@router.post("/")
+from app.schemas.flag import FlagCreate, FlagUpdate, FlagResponse
+@router.post("/", response_model=FlagResponse)
 def create_flag(flag: FlagCreate, db: Session = Depends(get_db)):
 
     existing_flag = db.query(Flag).filter(
@@ -80,6 +83,25 @@ def create_flag(flag: FlagCreate, db: Session = Depends(get_db)):
     db.refresh(new_flag)
     #redis_client.delete("all_flags")
 
+    
+    audit = AuditLog(
+        actor="admin",
+        action="CREATE",
+        flag_key=new_flag.flag_key,
+        environment=str(new_flag.environment_id),
+        details="Feature flag created",
+        diff=json.dumps({
+            "before": None,
+            "after": {
+                "name": new_flag.name,
+                "is_enabled": new_flag.is_enabled
+          }
+        })
+    )
+
+    db.add(audit)
+    db.commit()
+    
     return new_flag
 
 
@@ -100,6 +122,11 @@ def update_flag(
             status_code=404,
             detail="Flag not found"
         )
+    before = {
+        "name": flag.name,
+        "is_enabled": flag.is_enabled,
+        "rollout_percentage": flag.rollout_percentage
+    }
 
     update_data = flag_data.dict(exclude_unset=True)
 
@@ -108,6 +135,23 @@ def update_flag(
 
     db.commit()
     db.refresh(flag)
+    audit = AuditLog(
+        actor="admin",
+        action="UPDATE",
+        flag_key=flag.flag_key,
+        environment=str(flag.environment_id),
+        details="Feature flag updated",
+        diff=json.dumps({
+            "before": before,
+            "after": {
+                "name": flag.name,
+                "is_enabled": flag.is_enabled,
+                "rollout_percentage": flag.rollout_percentage
+            }
+        })
+    )
+    db.add(audit)
+    db.commit()
     #redis_client.delete("all_flags")
 
     return flag

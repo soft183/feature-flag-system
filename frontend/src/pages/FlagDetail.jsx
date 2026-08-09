@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
-
+import MetricsChart from "../MetricsChart";
 
 function FlagDetail() {
   const { flagKey } = useParams();
@@ -304,6 +304,8 @@ function FlagDetail() {
     marginBottom: "25px",
   }}
 >
+
+
   <h2
     style={{
       marginBottom: "20px",
@@ -537,6 +539,8 @@ function FlagDetail() {
        
 </div> 
         </div>
+        <MetricsChart />
+        
       </div>
     
   );

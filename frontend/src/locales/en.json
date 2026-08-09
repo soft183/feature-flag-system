@@ -1,0 +1,21 @@
+{
+  "welcome": "Welcome Back",
+  "dashboard": "Dashboard",
+  "login": "Login",
+  "register": "Register",
+  "logout": "Logout",
+  "featureFlags": "Feature Flags",
+  "environments": "Environments",
+  "auditLogs": "Audit Logs",
+
+  "manage": "Manage your Feature Flags from one place.",
+  "totalFlags": "Total Flags",
+  "enabledFlags": "Enabled Flags",
+  "disabledFlags": "Disabled Flags",
+  "cacheStatus": "Cache Status",
+  "totalEnvironments": "Total Environments",
+  "projectOverview": "Project Overview",
+  "cleanupSuggestions": "Cleanup Suggestions",
+  "reviewed": "Reviewed",
+  "noSuggestions": "No cleanup suggestions available."
+}

@@ -8,6 +8,8 @@ from app.models.targeting_rule import TargetingRule
 from app.models.environment import Environment
 from app.models.environment_override import EnvironmentOverride
 from app.schemas.evaluate import EvaluationRequest
+from app.core.redis import redis_client
+from datetime import datetime
 
 router = APIRouter(
     prefix="/evaluate",
@@ -165,6 +167,10 @@ def evaluate_flag(
                 enabled = flag.is_enabled
                 reason = "Default flag value"
                 matched_rule = "DEFAULT"
+            current_hour = datetime.now().strftime("%Y-%m-%d-%H")
+
+            redis_key = f"flag_eval:{flag.flag_key}:{current_hour}"
+            redis_client.incr(redis_key)
 
     return {
         "status": "Evaluation Successful",

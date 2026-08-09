@@ -19,6 +19,12 @@ from app.models.targeting_rule import TargetingRule
 from app.models.user_group_membership import UserGroupMembership
 from app.models.audit_log import AuditLog
 from app.core.redis import redis_client
+from app.models.evaluation_analytics import EvaluationAnalytics
+from app.models.cleanup_review import CleanupReview
+from app.models.user import User
+from app.routers.cleanup import router as cleanup_router
+from app.routers.auth import router as auth_router
+
 
 app = FastAPI(title="Feature Flag API")
 app.add_middleware(
@@ -43,6 +49,8 @@ app.include_router(environment_router)
 app.include_router(feature_assignment_router)
 app.include_router(environment_override_router)
 app.include_router(audit_log_router)
+app.include_router(cleanup_router)
+app.include_router(auth_router)
 
 
 @app.get("/")

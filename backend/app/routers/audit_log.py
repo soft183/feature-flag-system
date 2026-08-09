@@ -21,13 +21,18 @@ def get_db():
 
 @router.get("/", response_model=list[AuditLogResponse])
 def get_audit_logs(db: Session = Depends(get_db)):
-    return db.query(AuditLog).all()
+    return db.query(AuditLog).order_by(AuditLog.created_at.desc()).all()
+
+
 @router.post("/", response_model=AuditLogResponse)
 def create_audit_log(log: AuditLogCreate, db: Session = Depends(get_db)):
     new_log = AuditLog(
+        actor=log.actor,
         action=log.action,
-        user=log.user,
-        details=log.details
+        flag_key=log.flag_key,
+        environment=log.environment,
+        details=log.details,
+        diff=log.diff
     )
 
     db.add(new_log)

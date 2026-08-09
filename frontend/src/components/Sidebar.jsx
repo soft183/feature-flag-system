@@ -1,7 +1,23 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 function Sidebar() {
   const location = useLocation();
+  const { t, i18n } = useTranslation();
+
+  const changeLanguage = (e) => {
+    i18n.changeLanguage(e.target.value);
+  };
+  const navigate = useNavigate();
+
+const handleLogout = () => {
+  localStorage.removeItem("access_token");
+  localStorage.removeItem("user");
+
+  alert("Logged out successfully");
+
+  navigate("/login");
+};
 
   const menuStyle = (path) => ({
     color: "white",
@@ -39,6 +55,28 @@ function Sidebar() {
       >
         🚩 Feature Flag
       </h2>
+      <div
+        style={{
+          marginBottom: "25px",
+          textAlign: "center",
+        }}
+      >
+        <select
+          onChange={changeLanguage}
+          defaultValue="en"
+          style={{
+            width: "100%",
+            padding: "10px",
+            borderRadius: "8px",
+            border: "none",
+            background: "#334155",
+            color: "white",
+          }}
+        >
+          <option value="en">🇺🇸 English</option>
+          <option value="te">🇮🇳 Telugu</option>
+        </select>
+      </div>
 
       <div
         style={{
@@ -47,20 +85,23 @@ function Sidebar() {
           gap: "12px",
         }}
       >
-        <Link to="/" style={menuStyle("/")}>
-          🏠 Dashboard
+        <Link to="/dashboard" style={menuStyle("/dashboard")}>
+          🏠 {t("dashboard")}
         </Link>
 
         <Link to="/flags" style={menuStyle("/flags")}>
-          🚩 Feature Flags
+          🚩 {t("featureFlags")}
         </Link>
 
         <Link to="/environments" style={menuStyle("/environments")}>
-          🌍 Environments
+          🌍 {t("environments")}
+        </Link>
+        <Link to="/analytics" style={menuStyle("/analytics")}>
+           📊 Analytics
         </Link>
 
         <Link to="/auditlogs" style={menuStyle("/auditlogs")}>
-          📜 Audit Logs
+          📜 {t("auditLogs")}
         </Link>
       </div>
 
@@ -77,6 +118,22 @@ function Sidebar() {
           fontSize: "14px",
         }}
       >
+        <button
+  onClick={handleLogout}
+  style={{
+    width: "100%",
+    padding: "12px",
+    marginBottom: "15px",
+    background: "#dc2626",
+    color: "white",
+    border: "none",
+    borderRadius: "10px",
+    cursor: "pointer",
+    fontWeight: "bold",
+  }}
+>
+  🚪 Logout
+</button>
         <div style={{ fontWeight: "600" }}>Milestone 1</div>
         <div style={{ color: "#bfdbfe" }}>Completed ✅</div>
       </div>

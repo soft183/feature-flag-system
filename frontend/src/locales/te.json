@@ -1,0 +1,21 @@
+{
+  "welcome": "స్వాగతం",
+  "dashboard": "డ్యాష్‌బోర్డ్",
+  "login": "లాగిన్",
+  "register": "నమోదు",
+  "logout": "లాగ్ అవుట్",
+  "featureFlags": "ఫీచర్ ఫ్లాగ్స్",
+  "environments": "పరిసరాలు",
+  "auditLogs": "ఆడిట్ లాగ్స్",
+
+  "manage": "మీ ఫీచర్ ఫ్లాగ్‌లను ఒకే చోట నిర్వహించండి.",
+  "totalFlags": "మొత్తం ఫ్లాగ్స్",
+  "enabledFlags": "ప్రారంభించబడిన ఫ్లాగ్స్",
+  "disabledFlags": "ఆపివేయబడిన ఫ్లాగ్స్",
+  "cacheStatus": "క్యాష్ స్థితి",
+  "totalEnvironments": "మొత్తం పరిసరాలు",
+  "projectOverview": "ప్రాజెక్ట్ అవలోకనం",
+  "cleanupSuggestions": "క్లీనప్ సూచనలు",
+  "reviewed": "పరిశీలించబడింది",
+  "noSuggestions": "క్లీనప్ సూచనలు లేవు."
+}

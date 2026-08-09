@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+
 import Sidebar from "../components/Sidebar";
 
 function Dashboard() {
+  const { t } = useTranslation();
+  
   const [flags, setFlags] = useState([]);
   const [cacheStatus, setCacheStatus] = useState("Live");
   const [environments, setEnvironments] = useState([]);
+  const [cleanupSuggestions, setCleanupSuggestions] = useState([]);
 
   useEffect(() => {
+    
+    
     fetch("http://127.0.0.1:8000/flags/")
       .then((response) => response.json())
       .then((data) => {
@@ -24,6 +31,10 @@ function Dashboard() {
       .then((response) => response.json())
       .then((data) => setEnvironments(data))
       .catch((error) => console.error(error));
+    fetch("http://127.0.0.1:8000/cleanup/suggestions")
+      .then((response) => response.json())
+      .then((data) => setCleanupSuggestions(data))
+      .catch((error) => console.error(error));
 
   }, []);
 
@@ -33,12 +44,37 @@ function Dashboard() {
   const totalEnvironments = environments.length;
 
   const cardStyle = {
-     background: "white",
+  background: "#1e293b",
   padding: "25px",
   borderRadius: "18px",
-  boxShadow: "0 10px 25px rgba(0,0,0,.08)",
+  boxShadow: "0 10px 25px rgba(0,0,0,.30)",
   transition: "all .3s ease",
   cursor: "pointer",
+  border: "1px solid #334155",
+};
+const markReviewed = async (flagKey) => {
+  try {
+    await fetch("http://127.0.0.1:8000/cleanup/review", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        flag_key: flagKey,
+        reviewed_by: "admin",
+      }),
+    });
+
+    alert("Flag marked as reviewed!");
+
+    setCleanupSuggestions(
+      cleanupSuggestions.filter(
+        (flag) => flag.flag_key !== flagKey
+      )
+    );
+  } catch (error) {
+    console.error(error);
+  }
 };
 
   return (
@@ -49,7 +85,7 @@ function Dashboard() {
         style={{
           marginLeft: "280px",
           padding: "35px",
-          background: "#f5f7fb",
+          background: "#0f172a",
           minHeight: "100vh",
         }}
       >
@@ -57,19 +93,19 @@ function Dashboard() {
           style={{
             fontSize: "34px",
             marginBottom: "8px",
-            color: "#1e293b",
+            color: "white",
           }}
         >
-          👋 Welcome Back
+          👋 {t("welcome")}
         </h1>
 
         <p
           style={{
-            color: "#64748b",
+            color: "#cbd5e1",
             marginBottom: "35px",
           }}
         >
-          Manage your Feature Flags from one place.
+          {t("manage")}
         </p>
 
         <div
@@ -80,7 +116,7 @@ function Dashboard() {
           }}
         >
           <div style={cardStyle}>
-            <h3 style={{ color: "#64748b" }}>🚩 Total Flags</h3>
+            <h3 style={{ color: "#cbd5e1" }}>🚩 {t("totalFlags")}</h3>
 
             <h1
               style={{
@@ -93,8 +129,8 @@ function Dashboard() {
           </div>
 
           <div style={cardStyle}>
-            <h3 style={{ color: "#64748b" }}>
-              🟢 Enabled Flags
+            <h3 style={{ color: "#cbd5e1" }}>
+              🟢 {t("enabledFlags")}
             </h3>
 
             <h1
@@ -108,8 +144,8 @@ function Dashboard() {
           </div>
 
           <div style={cardStyle}>
-            <h3 style={{ color: "#64748b" }}>
-              🔴 Disabled Flags
+            <h3 style={{ color: "#cbd5e1" }}>
+              🔴 {t("disabledFlags")}
             </h3>
 
             <h1
@@ -123,8 +159,8 @@ function Dashboard() {
           </div>
 
           <div style={cardStyle}>
-            <h3 style={{ color: "#64748b" }}>
-              ⚡ Cache Status
+            <h3 style={{ color: "#cbd5e1" }}>
+              ⚡ {t("cacheStatus")}
             </h3>
             <h1
               style={{
@@ -136,8 +172,8 @@ function Dashboard() {
             </h1>
           </div>
           <div style={cardStyle}>
-            <h3 style={{ color: "#64748b" }}>
-              🌍 Total Environments
+            <h3 style={{ color: "#cbd5e1" }}>
+              🌍 {t("totalEnvironments")}
             </h3>
 
             <h1
@@ -154,24 +190,24 @@ function Dashboard() {
         <div
           style={{
             marginTop: "35px",
-            background: "white",
+            background: "#1e293b",
             borderRadius: "18px",
             padding: "30px",
-            boxShadow: "0 10px 25px rgba(0,0,0,.08)",
+            boxShadow: "0 8px 25px rgba(0,0,0,0.4)",
           }}
         >
           <h2
             style={{
               marginBottom: "15px",
-              color: "#1e293b",
+              color: "white",
             }}
           >
-            📈 Project Overview
+            📈 {t("projectOverview")}
           </h2>
 
           <p
             style={{
-              color: "#64748b",
+              color: "#cbd5e1",
               lineHeight: "30px",
             }}
           >
@@ -181,6 +217,70 @@ function Dashboard() {
             rules in Milestone 2.
           </p>
         </div>
+        <div
+  style={{
+    marginTop: "30px",
+    background: "#1e293b",
+    borderRadius: "18px",
+    padding: "30px",
+    boxShadow: "0 10px 25px rgba(0,0,0,.08)",
+  }}
+>
+  <h2 style={{ marginBottom: "20px", color: "white" }}>
+    🧹 {t("cleanupSuggestions")}
+  </h2>
+
+  {cleanupSuggestions.length === 0 ? (
+    <p>{t("noSuggestions")}</p>
+  ) : (
+    cleanupSuggestions.map((flag, index) => (
+      <div
+        key={index}
+        style={{
+          background: "#0f172a",
+          border: "1px solid #334155",
+          borderRadius: "12px",
+          padding: "15px",
+          marginBottom: "15px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <div>
+          <strong style={{ color: "white" }}>
+            {flag.name}
+          </strong>
+          <br />
+          
+          <span style={{ color: "#cbd5e1" }}>
+            {flag.status}
+          </span>
+
+          <br />
+          <small style={{ color: "#94a3b8" }}>
+            {flag.days} days ago
+          </small>
+        </div>
+
+        <button
+          onClick={() => markReviewed(flag.flag_key)}
+          style={{
+            background: "#2563eb",
+            color: "white",
+            border: "none",
+            padding: "10px 18px",
+            borderRadius: "8px",
+            cursor: "pointer",
+          }}
+        >
+          {t("reviewed")}
+        </button>
+      </div>
+    ))
+  )}
+</div>
+
       </div>
     </>
   );
